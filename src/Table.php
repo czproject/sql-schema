@@ -182,11 +182,11 @@
 				$name = $index->getName();
 			}
 
-			if (isset($this->indexes[$name])) {
+			if (isset($this->indexes[(string) $name])) {
 				throw new DuplicateException("Index '$name' in table '{$this->getName()}' already exists.");
 			}
 
-			return $this->indexes[$name] = $index;
+			return $this->indexes[(string) $name] = $index;
 		}
 
 
@@ -200,11 +200,11 @@
 				$name = $name->getName();
 			}
 
-			if (!isset($this->indexes[$name])) {
+			if (!isset($this->indexes[(string) $name])) {
 				throw new MissingException("Index '$name' in table '{$this->getName()}' not exists.");
 			}
 
-			unset($this->indexes[$name]);
+			unset($this->indexes[(string) $name]);
 		}
 
 
@@ -214,8 +214,8 @@
 		 */
 		public function getIndex($name)
 		{
-			if (isset($this->indexes[$name])) {
-				return $this->indexes[$name];
+			if (isset($this->indexes[(string) $name])) {
+				return $this->indexes[(string) $name];
 			}
 			return NULL;
 		}
@@ -250,11 +250,11 @@
 				$name = $foreignKey->getName();
 			}
 
-			if (isset($this->foreignKeys[$name])) {
+			if (isset($this->foreignKeys[(string) $name])) {
 				throw new DuplicateException("Foreign key '$name' in table '{$this->getName()}' already exists.");
 			}
 
-			return $this->foreignKeys[$name] = $foreignKey;
+			return $this->foreignKeys[(string) $name] = $foreignKey;
 		}
 
 
@@ -268,11 +268,11 @@
 				$name = $name->getName();
 			}
 
-			if (!isset($this->foreignKeys[$name])) {
+			if (!isset($this->foreignKeys[(string) $name])) {
 				throw new MissingException("Foreign key '$name' in table '{$this->getName()}' not exists.");
 			}
 
-			unset($this->foreignKeys[$name]);
+			unset($this->foreignKeys[(string) $name]);
 		}
 
 
@@ -282,8 +282,8 @@
 		 */
 		public function getForeignKey($name)
 		{
-			if (isset($this->foreignKeys[$name])) {
-				return $this->foreignKeys[$name];
+			if (isset($this->foreignKeys[(string) $name])) {
+				return $this->foreignKeys[(string) $name];
 			}
 			return NULL;
 		}
