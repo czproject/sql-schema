@@ -166,3 +166,26 @@ test(function () {
 	$table->removeForeignKey($foreignKey);
 	Assert::same(0, count($table->getForeignKeys()));
 });
+
+
+test(function () { // unnamed index & foreign key
+	$table = new Table('book');
+	$index = $table->addIndex(NULL, 'id', Index::TYPE_PRIMARY);
+	$foreignKey = $table->addForeignKey(NULL, 'author_id', 'author', 'id');
+
+	Assert::same(['' => $index], $table->getIndexes());
+	Assert::same(['' => $foreignKey], $table->getForeignKeys());
+
+	Assert::exception(function () use ($table) {
+		$table->addIndex(NULL, 'id', Index::TYPE_PRIMARY);
+	}, CzProject\SqlSchema\DuplicateException::class, "Index '' in table 'book' already exists.");
+
+	Assert::exception(function () use ($table) {
+		$table->addForeignKey(NULL, 'author_id', 'author', 'id');
+	}, CzProject\SqlSchema\DuplicateException::class, "Foreign key '' in table 'book' already exists.");
+
+	$table->removeIndex($index);
+	$table->removeForeignKey($foreignKey);
+	Assert::same([], $table->getIndexes());
+	Assert::same([], $table->getForeignKeys());
+});
